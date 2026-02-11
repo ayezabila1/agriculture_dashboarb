@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Agriculture Management</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Sidebar */
+    #sidebar {
+      width: 240px;
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+    #sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 5px;
+    }
+
+    /* Main Content */
+    #main-content {
+      margin-left: 240px;
+      padding: 20px;
+      transition: margin-left 0.3s;
+    }
+
+    /* Small screens: sidebar hidden */
+    @media (max-width: 992px) {
+      #sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        height: 100%;
+      }
+      #sidebar.active {
+        left: 0;
+      }
+      #main-content {
+        margin-left: 0;
+      }
+    }
+
+    /* Cards & charts */
+    .card { background-color: #fff; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="bg-success text-white vh-100 position-fixed">
+    <div class="p-3 border-bottom">
+      <h5 class="mb-0">Agriculture Dashboard</h5>
+    </div>
+    <div class="p-3 border-bottom text-center">
+      <h6>Ayeza Bilal</h6>
+      <small>Admin</small>
+    </div>
+    <ul class="nav flex-column p-3 gap-2">
+      <li class="nav-item"><a class="nav-link text-white active" href="index.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="crops.html">Crops</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="farmers.html">Farmers</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="reports.html">Reports</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="settings.html">Settings</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm px-3 d-flex align-items-center">
+      <button class="btn btn-outline-success d-lg-none me-2" id="sidebarToggle">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <h4 class="mb-0 fw-semibold">Dashboard</h4>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <div class="dropdown">
+          <span class="position-relative" data-bs-toggle="dropdown">
+            <i class="bi bi-bell fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+          </span>
+          <ul class="dropdown-menu dropdown-menu-end p-2">
+            <li><a class="dropdown-item" href="#">New crop report</a></li>
+            <li><a class="dropdown-item" href="#">Farmer request</a></li>
+          </ul>
+        </div>
+        <button class="btn btn-outline-danger btn-sm">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="container-fluid mt-4">
+      <!-- Statistic Cards -->
+      <section id="stats-cards" class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Crops</h5>
+              <p class="card-text fs-4" id="total-crops">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Farms</h5>
+              <p class="card-text fs-4" id="total-farms">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Farmers</h5>
+              <p class="card-text fs-4" id="total-farmers">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Yield</h5>
+              <p class="card-text fs-4" id="total-yield">0kg</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section id="charts" class="row g-3">
+        <div class="col-12 col-md-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Crop Production (Bar Chart)</h5>
+              <canvas id="barChart" style="height:300px;"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Yield Distribution (Pie Chart)</h5>
+              <canvas id="pieChart" style="height:300px;"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
